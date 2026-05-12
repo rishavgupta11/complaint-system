@@ -26,6 +26,20 @@ Users can register, login, submit complaints, and check complaint status. Admin-
 - MySQL
 - Maven
 
+## Screenshots
+
+### Dashboard and Status Filter
+
+![Dashboard and status filter](docs/images/dashboard-status-filter.png)
+
+### Complaint Category Filter
+
+![Complaint category filter](docs/images/complaints-category-filter.png)
+
+### New Complaint Form
+
+![New complaint form](docs/images/new-complaint-form.png)
+
 ## Project Structure
 
 ```text
