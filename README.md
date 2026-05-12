@@ -15,7 +15,6 @@ Users can register, login, submit complaints, and check complaint status. Admin-
 - Update complaint status
 - Assign complaint to a department
 - Filter complaints by status, category, and department
-- Simple HTML, CSS, and JavaScript frontend
 
 ## Tech Stack
 
@@ -25,7 +24,6 @@ Users can register, login, submit complaints, and check complaint status. Admin-
 - Spring Data JPA
 - Spring Security
 - MySQL
-- HTML, CSS, JavaScript
 - Maven
 
 ## Project Structure
