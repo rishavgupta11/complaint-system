@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">College Help Desk</p>
+            <h1>Complaint Management System</h1>
+        </div>
+        <div class="user-chip" id="activeUser">Not logged in</div>
+    </header>
+
+    <main class="layout">
+        <aside class="side-panel">
+            <section class="panel">
+                <div class="section-title">
+                    <span>Account</span>
+                    <small id="authMessage">Register or login</small>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" id="loginTab" type="button" onclick="showAuthTab('login')">Login</button>
+                    <button class="tab-btn" id="registerTab" type="button" onclick="showAuthTab('register')">Register</button>
+                </div>
+
+                <form id="loginForm" class="form-grid" onsubmit="loginUser(event)">
+                    <label>
+                        Email
+                        <input id="loginEmail" type="email" placeholder="rishav@example.com" required>
+                    </label>
+                    <label>
+                        Password
+                        <input id="loginPassword" type="password" placeholder="Enter password" required>
+                    </label>
+                    <button class="primary-btn" type="submit">Login</button>
+                </form>
+
+                <form id="registerForm" class="form-grid hidden" onsubmit="registerUser(event)">
+                    <label>
+                        Name
+                        <input id="name" placeholder="Your name" required>
+                    </label>
+                    <label>
+                        Email
+                        <input id="email" type="email" placeholder="your@email.com" required>
+                    </label>
+                    <label>
+                        Password
+                        <input id="password" type="password" placeholder="Create password" required>
+                    </label>
+                    <button class="primary-btn" type="submit">Create Account</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="section-title">
+                    <span>New Complaint</span>
+                    <small>Submit issue</small>
+                </div>
+
+                <form class="form-grid" onsubmit="createComplaint(event)">
+                    <label>
+                        Title
+                        <input id="title" placeholder="Water leakage in hostel" required>
+                    </label>
+
+                    <label>
+                        Description
+                        <textarea id="description" placeholder="Write the issue clearly" required></textarea>
+                    </label>
+
+                    <div class="two-col">
+                        <label>
+                            Category
+                            <select id="category">
+                                <option value="ELECTRICITY">Electricity</option>
+                                <option value="WATER">Water</option>
+                                <option value="HOSTEL">Hostel</option>
+                                <option value="ROAD">Road</option>
+                                <option value="CLEANING">Cleaning</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Location
+                            <input id="location" placeholder="Block A" required>
+                        </label>
+                    </div>
+
+                    <div class="two-col">
+                        <label>
+                            Your Name
+                            <input id="createdByName" placeholder="Name" required>
+                        </label>
+                        <label>
+                            Your Email
+                            <input id="createdByEmail" type="email" placeholder="Email" required>
+                        </label>
+                    </div>
+
+                    <button class="primary-btn" type="submit">Submit Complaint</button>
+                </form>
+            </section>
+        </aside>
+
+        <section class="main-panel">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span>Total</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+                <div class="stat-box pending">
+                    <span>Pending</span>
+                    <strong id="pendingCount">0</strong>
+                </div>
+                <div class="stat-box progress">
+                    <span>In Progress</span>
+                    <strong id="progressCount">0</strong>
+                </div>
+                <div class="stat-box resolved">
+                    <span>Resolved</span>
+                    <strong id="resolvedCount">0</strong>
+                </div>
+            </div>
+
+            <section class="panel list-panel">
+                <div class="toolbar">
+                    <div>
+                        <h2>Complaints</h2>
+                        <p id="listMessage">Latest complaints from the system</p>
+                    </div>
+                    <button class="secondary-btn" type="button" onclick="loadComplaints()">Refresh</button>
+                </div>
+
+                <div class="filters">
+                    <input id="searchText" placeholder="Search title, location, email" oninput="renderComplaints()">
+                    <select id="statusFilter" onchange="renderComplaints()">
+                        <option value="">All Status</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="RESOLVED">Resolved</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+                    <select id="categoryFilter" onchange="renderComplaints()">
+                        <option value="">All Category</option>
+                        <option value="ELECTRICITY">Electricity</option>
+                        <option value="WATER">Water</option>
+                        <option value="HOSTEL">Hostel</option>
+                        <option value="ROAD">Road</option>
+                        <option value="CLEANING">Cleaning</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <div id="complaints" class="complaint-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
